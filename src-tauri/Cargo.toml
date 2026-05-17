@@ -1,0 +1,24 @@
+[package]
+name = "asr_tool"
+version = "0.1.0"
+description = "Real-time Chinese ASR desktop client (Tauri + sherpa-onnx)"
+edition = "2021"
+
+[lib]
+name = "asr_tool_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sherpa-onnx = { version = "1.13.0", default-features = false, features = ["static"] }
+cpal = "0.16"
+
+[target.'cfg(windows)'.dependencies]
+wasapi = "0.19"

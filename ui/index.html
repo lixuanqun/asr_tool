@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASR Tool · 实时中文语音识别</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>ASR Tool</h1>
+        <p class="subtitle">Tauri 2 + sherpa-onnx 流式 Zipformer · 本地 CPU 实时中文</p>
+      </header>
+
+      <section class="panel status-panel">
+        <p id="init-status" class="status-text">正在加载模型…</p>
+        <p id="model-path" class="model-path"></p>
+      </section>
+
+      <section class="panel controls">
+        <div class="row">
+          <label class="field">
+            <span>音源</span>
+            <select id="source-select">
+              <option value="microphone">麦克风</option>
+              <option value="loopback">扬声器（环回）</option>
+            </select>
+          </label>
+          <label class="field field-grow">
+            <span>设备</span>
+            <select id="device-select" disabled>
+              <option value="">加载中…</option>
+            </select>
+          </label>
+        </div>
+        <div class="row actions">
+          <button id="start-btn" class="btn primary" disabled>开始识别</button>
+          <button id="stop-btn" class="btn danger" disabled style="display: none">停止</button>
+          <button id="clear-btn" class="btn" disabled>清空</button>
+          <button id="settings-btn" class="btn icon" title="设置" disabled>⚙</button>
+        </div>
+        <p id="listen-status" class="hint"></p>
+      </section>
+
+      <section class="panel transcript">
+        <h2>实时文本</h2>
+        <div id="partial-box" class="partial-box">
+          <span class="label">partial</span>
+          <p id="partial-text" class="partial-text">—</p>
+        </div>
+        <h3>已确认句子</h3>
+        <ul id="final-list" class="final-list"></ul>
+      </section>
+
+      <dialog id="settings-dialog" class="settings-dialog">
+        <form method="dialog">
+          <h2>识别设置</h2>
+          <label>
+            模型目录（相对 exe 或 ASR_MODEL_DIR）
+            <input id="set-model-dir" type="text" />
+          </label>
+          <label>
+            CPU 线程数 (1–16)
+            <input id="set-num-threads" type="number" min="1" max="16" />
+          </label>
+          <label>
+            分块大小 chunk_size（约 0.2s = 3200 @16kHz）
+            <input id="set-chunk-size" type="number" min="800" max="16000" step="100" />
+          </label>
+          <p class="hint">默认：streaming-zipformer-zh-14M INT8</p>
+          <div class="dialog-actions">
+            <button type="submit" class="btn primary">应用并重新加载</button>
+            <button type="button" id="settings-cancel" class="btn">取消</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>
