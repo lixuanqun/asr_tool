@@ -19,7 +19,6 @@ Windows 本地**实时中文**语音识别客户端，按教程实现：**Tauri 
 ## 下载模型
 
 ```powershell
-cd tools\asr_tool
 .\scripts\download_model.ps1
 ```
 
@@ -74,5 +73,4 @@ tools/asr_tool/
 
 ## 参考
 
-- `asr/sherpa-onnx/rust-api-examples/examples/streaming_zipformer_microphone.rs`
-- `docs/article-tauri-asr-tutorial/`
+- [sherpa-onnx streaming_zipformer_microphone](https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/streaming_zipformer_microphone.rs)

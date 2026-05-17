@@ -4,3 +4,10 @@ models/
 *.tar.bz2
 src-tauri/target/
 src-tauri/gen/
+
+# Rust / Cargo
+debug/
+target/
+**/*.rs.bk
+*.pdb
+**/mutants.out*/
